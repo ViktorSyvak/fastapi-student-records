@@ -13,10 +13,7 @@ from database import get_db
 
 password_hash = PasswordHash.recommended()
 
-SECRET_KEY = os.getenv(
-    "SECRET_KEY",
-    "development-secret-key-change-this"
-)
+SECRET_KEY = os.environ["SECRET_KEY"]
 
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30

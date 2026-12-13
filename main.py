@@ -11,7 +11,7 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI(
     title="Student Records System",
     description="This is a simple API for managing student records.",
-    version="7.0.0"
+    version="8.0.0"
 )
 
 

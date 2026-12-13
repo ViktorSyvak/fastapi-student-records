@@ -20,6 +20,12 @@ Building a simple Student Records API with Python and FastAPI, supporting create
 - Separate in-memory SQLite database for automated tests
 - Modular FastAPI project structure
 - Separate routers, schemas, database configuration and models 
+- User registration and login
+- Password hashing 
+- JWT-based authentication
+- Administrator access controls
+- Protected student create, update and delete endpoints
+- Retrieve authenticated user information
 
 ## Technologies Used
 
@@ -30,6 +36,9 @@ Building a simple Student Records API with Python and FastAPI, supporting create
 - SQLite
 - SQLAlchemy
 - pytest
+- PyJWT
+- pwdlib
+- OAuth2
 
 ## API Endpoints
 
@@ -41,6 +50,9 @@ Building a simple Student Records API with Python and FastAPI, supporting create
 | POST | `/students` | Create a student |
 | PUT | `/students/{student_id}` | Update a student |
 | DELETE | `/students/{student_id}` | Delete a student |
+| POST | `/auth/register` | Register a new user |
+| POST | `/auth/login` | Authenticate and obtain an access token |
+| GET | `/auth/me` | Retrieve authenticated user information |
 
 ## Run Locally
 
@@ -62,6 +74,14 @@ Install the dependencies:
 pip install -r requirements.txt
 ```
 
+Generate a secret key for JWT authentication:
+
+```bash 
+export SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
+```
+The SECRET_KEY environment variable must be configured before starting the application or running the automated tests.
+
+
 Run the API:
 
 ```bash
@@ -72,19 +92,29 @@ Open the interactive API documentation at:
 
 http://127.0.0.1:8000/docs
 
-## Current Version
 
 ## Current Version
 
-Version 7 refactors the Student Records API into a cleaner modular project structure.
+Version 8 introduces user authentication and administrator access controls to the Student Records API.
 
-The project is now separated into:
+### Version 8 Improvements
+
+- User registration and login
+- Password hashing and verification 
+- JWT access token generation
+- Authentication of protected API endpoints
+- Administrator-only student write operations
+- Updated automated tests for authentication and authorization 
+
+### Project Structure 
 
 - `main.py` - FastAPI application setup
 - `database.py` - Database connection and session management
 - `models.py` - SQLAlchemy database models
 - `schemas.py` - Pydantic request and response schemas
+- `auth.py` - Authentication and authorization logic
 - `routers/students.py` - Student API routes
+- `routers/auth.py` - User authentication routes
 - `tests/test_main.py` - Automated pytest tests
 
 The refactor improves maintainability and makes the project easier to extend.
@@ -95,6 +125,8 @@ Run the tests with:
 python -m pytest -v
 ```
 
+All 11 automated tests passed during local testing.
+
 ## Version History
 
 - v1.0.0 - In-memory student records using a Python dictionary
@@ -104,3 +136,4 @@ python -m pytest -v
 - v5.0.0 - Response models and improved HTTP status codes
 - v6.0.0 - Automated API testing with pytest
 - v7.0.0 - Refactored project into a modular FastAPI structure
+- v8.0.0 - JWT authentication and administrator access controls
